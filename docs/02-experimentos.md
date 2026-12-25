@@ -10,7 +10,7 @@ As hipóteses foram resumidas para este diário a partir do que cada teste procu
 |---|---|---|
 | 1 | [Qual modelo cabe?](#1-qual-modelo-cabe-em-4-gb) | Dois reprovados; o titular mudou depois |
 | 2 | [Instrução escrita ajuda?](#2-dar-instruções-escritas-ajuda) | Em algumas tarefas; em outras, atrapalha |
-| 3 | [Regra ou modelo?](#3-regra-ou-modelo-para-ler-registros) | Regra resolveu 69 de 74 |
+| 3 | [Regra ou modelo?](#3-regra-ou-modelo-para-ler-registros) | Regra deu resposta a 69 de 74, só 2 conferidas |
 | 4 | [Aguenta trabalho seguido?](#4-ele-aguenta-trabalho-seguido) | Sim, no teste de 30 minutos |
 | 5 | [Quanto texto ele lembra?](#5-quanto-texto-ele-lembra) | Até umas 2.000 palavras |
 | 6 | [Como vai no geral?](#6-um-retrato-geral-sem-maquiagem) | Conversa ruim: 1 diálogo inteiro em 16 |
@@ -64,7 +64,7 @@ Sobraram dois. Em 20 frases novas, o de 1.7b acertou 16 em 4,7 segundos e o de 3
 
 **Resultado.** Hipótese certa pela metade. O guia ajudou muito no pedido vago e **atrapalhou** a escolha de ferramenta, que no modelo de 3b caiu de 100 para 90. Num modelo pequeno, texto a mais também distrai.
 
-**Limite.** As três repetições saíram quase idênticas; a amostra real é o número de frases. Com 6 pedidos vagos, cada frase pesa muito. Outras duas tarefas da bateria tratavam de segurança e ficaram fora desta publicação.
+**Limite.** As três repetições saíram quase idênticas; a amostra real é o número de frases. Com 6 pedidos vagos, cada frase pesa muito. Outras duas tarefas da bateria ficaram fora desta publicação.
 
 **O que mudou.** Guia só onde o teste mostrou ganho. A escolha de ferramenta ficou sem guia.
 
@@ -76,7 +76,7 @@ Sobraram dois. Em 20 frases novas, o de 1.7b acertou 16 em 4,7 segundos e o de 3
 
 **Como foi medido.** Primeiro, só o modelo nas 30 mais recentes. Depois, regras fixas primeiro e o modelo no que sobrasse.
 
-**Resultado.** Sozinho, o modelo acertou cerca de 8 de 30: ele se prendia ao texto sem importância. Com regras, 69 das 74 foram resolvidas sem modelo. As outras 5 foram para ele: 3 boas, 1 errada e 1 duvidosa.
+**Resultado.** Sozinho, o modelo acertou cerca de 8 de 30: ele se prendia ao texto sem importância. Com regras, 69 das 74 receberam uma causa sem modelo. As outras 5 foram para ele: 3 boas, 1 errada e 1 duvidosa.
 
 **Limite.** Só 2 das respostas por regra foram conferidas, por amostra. As regras foram escritas olhando para esses registros. Construir e conferir deu mais trabalho do que ler tudo uma vez; só compensa se a tarefa se repetir.
 
@@ -159,7 +159,7 @@ Sobraram dois. Em 20 frases novas, o de 1.7b acertou 16 em 4,7 segundos e o de 3
 
 **Resultado.** Foi o maior avanço do projeto, e a nota se manteve em falas novas. No conjunto novo de perguntas em sequência, a rodada seguinte deu 33 de 34, já como prova vista. Na conversa houve ainda uma leva intermediária de 66 falas novas, com 62 certas na primeira rodada gravada; os erros dela também foram usados no ajuste.
 
-**Limite.** No dia seguinte, a bateria de 73 falas deu 70, provavelmente por efeito de outras mudanças. O tom ainda sai genérico às vezes. Perguntas curtas demais, como "de que matéria?", podem voltar como pergunta. A primeira medida, a de "antes", foi feita com o notebook ocupado; por isso os tempos não são comparados aqui.
+**Limite.** No dia seguinte, a bateria de 73 falas deu 70, provavelmente por efeito de outras mudanças. O tom ainda sai genérico às vezes. Perguntas curtas demais podem voltar como pergunta. A primeira medida, a de "antes", foi feita com o notebook ocupado; por isso os tempos não são comparados aqui.
 
 **O que mudou.** Conversa virou um caminho separado do de fatos. Nascimento, morte e obras passaram a sair da ficha do verbete, lida por programa.
 

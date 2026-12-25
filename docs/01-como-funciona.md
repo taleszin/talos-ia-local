@@ -1,5 +1,7 @@
 # Como funciona
 
+Esta página descreve o serviço completo. A versão reduzida deste repositório não lê arquivos que a pessoa envie nem guarda a conversa, e a base que vem com ela é inventada, não a Wikipédia.
+
 Um modelo de linguagem faz uma coisa: dado um texto, escreve uma continuação provável. Ele não consulta nada, não calcula e não sabe quando está errado. Num modelo grande isso aparece pouco. Num pequeno, aparece o tempo todo.
 
 Por isso, no Talos, o modelo é só uma das quatro peças.
@@ -87,6 +89,8 @@ print(conferir(["12 * 5 - 8", "5 * 12 - 8"]))              # 52
 print(conferir(["12 * 5 + 8", "5 * 12 - 8", "60 - 8"]))    # 52, no desempate
 print(conferir(["12 * 5 + 8", "5 * 12 - 8"]))              # None: não fechou
 ```
+
+A versão que usa o modelo de verdade está em [talos/conta.py](../talos/conta.py). Além de comparar, ela recusa fórmula com número que a pergunta não trouxe, fora algumas constantes, como 100, 60 e 1000.
 
 ### O que isso não resolve
 

@@ -1,0 +1,16 @@
+{
+  "aviso": "Tudo aqui é inventado: lugares, pessoas, datas e obras. Serve para testar. Como nada disso existe, o modelo só acerta se ler o verbete.",
+  "obra": "Enciclopédia de exemplo (inventada)",
+  "verbetes": [
+    {"titulo": "Ilha de Marupiara", "texto": "Marupiara é uma ilha fluvial inventada, com 312 quilômetros quadrados e 8.450 habitantes. Sua maior vila é Porto Cedrinho, onde fica o único cais. A economia vive da pesca e do cultivo de cacau. A ilha foi mapeada pela primeira vez em 1786."},
+    {"titulo": "Ponte do Arumã", "texto": "A Ponte do Arumã é uma ponte pênsil inventada, inaugurada em 1934, com 218 metros de comprimento. O projeto é da engenheira Odila Venturim. A ponte liga Vila Candeal a Serra Mansa e foi interditada por dois anos depois da cheia de 1961."},
+    {"titulo": "Odila Venturim", "texto": "Odila Venturim foi uma engenheira inventada, nascida em 1898 em Serra Mansa e falecida em 1972 em Porto Cedrinho. Ficou conhecida pela Ponte do Arumã e pelo farol de Itaquém. Deu aulas de resistência dos materiais por 26 anos."},
+    {"titulo": "Festa das Lanternas de Vila Candeal", "texto": "A Festa das Lanternas é uma celebração inventada que acontece em Vila Candeal no segundo sábado de agosto. Começou em 1921, quando os moradores iluminaram o rio para guiar barcos durante um nevoeiro. O prato típico é o bolo de fubá com goiaba."},
+    {"titulo": "O Relojoeiro de Itaquém", "texto": "O Relojoeiro de Itaquém é um romance inventado, publicado em 1947 por Januário Belfonte. Conta a história de um homem que conserta relógios e descobre que todos atrasam na mesma noite. O livro tem 23 capítulos."},
+    {"titulo": "Gavião-lanterna", "texto": "O gavião-lanterna é uma ave inventada que vive nas matas da Ilha de Marupiara. Mede 41 centímetros e se alimenta de caranguejos e peixes pequenos. Põe dois ovos por ano, em ninhos feitos nas árvores mais altas."},
+    {"titulo": "Pico do Urutau", "texto": "O Pico do Urutau é uma montanha inventada de 1.904 metros de altitude, a mais alta da região de Serra Mansa. A primeira subida registrada foi feita em 1903 por Celina Darquê. A trilha principal tem 14 quilômetros."},
+    {"titulo": "República de Talmira", "texto": "Talmira é um país inventado cuja capital é Nova Alvorinha. A moeda é o talmiro e a língua oficial é o português. Tornou-se independente em 1889 e tem 2,3 milhões de habitantes."},
+    {"titulo": "Motor de Quintela", "texto": "O motor de Quintela é uma máquina a vapor inventada, criada em 1852 por Aurélio Quintela para bombear água das minas de sal. Gastava 90 quilos de carvão por dia. Foi trocado por bombas elétricas em 1910."},
+    {"titulo": "Batalha de Pedra Rasa", "texto": "A Batalha de Pedra Rasa foi um conflito inventado, travado em 12 de maio de 1838 entre tropeiros e a guarda de Serra Mansa. Durou nove horas e terminou com a vitória dos tropeiros, liderados por Firmina Sacramento."}
+  ]
+}

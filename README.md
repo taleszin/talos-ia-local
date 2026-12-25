@@ -1,8 +1,94 @@
 # Talos: diário de uma IA local pequena
 
-O Talos é um assistente que roda inteiro dentro de um notebook comum, sem mandar a pergunta para a internet. Este repositório conta como ele foi melhorado: o que se tentou, como se mediu, o que deu certo e o que deu errado.
+O Talos é um assistente que roda dentro de um notebook comum: o modelo responde ali mesmo, sem mandar a pergunta para a internet. Este repositório traz duas coisas:
 
-Aqui há **só documentação**. Não há código do serviço nem instalador.
+- uma **versão reduzida do código**, que você pode rodar: as regras, a conta feita de dois jeitos, a busca antes da resposta, os testes e a medição;
+- o **diário** de como ele foi melhorado: o que se tentou, como se mediu, o que deu certo e o que deu errado.
+
+A versão reduzida foi escrita para este repositório. O serviço completo não está aqui.
+
+## Começo rápido
+
+Você precisa do Python 3.9 ou mais novo e do [Ollama](https://ollama.com), que roda o modelo no seu computador. Para o começo rápido não há mais nada para instalar.
+
+**O que vem de fora:** o Ollama é um programa de terceiros, e o comando `ollama pull` baixa da internet o modelo, também de terceiros, com cerca de 2 GB. O modelo tem licença própria: leia antes de usar em algo comercial. O código deste repositório não baixa nada. Ele só conversa com o Ollama, no endereço do próprio computador.
+
+```
+ollama pull qwen2.5:3b
+python -m talos "Quem projetou a Ponte do Arumã?"
+```
+
+A resposta:
+
+```
+[caminho: busca]
+Odila Venturim projetou a Ponte do Arumã.
+Fonte: Enciclopédia de exemplo (inventada), verbete "Ponte do Arumã".
+```
+
+A ponte e a engenheira não existem. A base de exemplo é toda inventada, de propósito: o modelo não tem como saber a resposta de cor, só lendo o verbete.
+
+Mais duas, para ver os outros caminhos:
+
+```
+python -m talos "Comprei 3 cadernos de 14 reais e paguei com uma nota de 50. Quanto recebi de troco?"
+
+[caminho: conta]
+8 reais
+Conta: 50 - (14 * 3) = 8. O valor saiu em duas montagens.
+```
+
+```
+python -m talos "Quem foi Bertoldo Vasquim Teranol?"
+
+[caminho: busca]
+Não sei: não achei fonte para isso.
+```
+
+Sem pergunta, `python -m talos` abre uma tela para perguntar várias. Cada pergunta é independente: esta versão não guarda a conversa.
+
+## Resultado da versão reduzida
+
+Prova de 25/12/2026, com o qwen2.5 de 3 bilhões, em perguntas inventadas e escritas antes de medir. É a primeira tentativa:
+
+| Parte | Certas | Não respondeu | Erradas |
+|---|---|---|---|
+| Escolha do caminho | 16 de 20 | 0 | 4 |
+| Contas | 12 de 15 | 1 | 2 |
+| Busca na base inventada | 12 de 12 | 0 | 0 |
+
+- **Depois da prova, o código foi consertado** olhando esses erros. Se você repetir a prova, a nota pode sair maior, mas já é nota de prova vista. Com o modelo, o código consertado só rodou na prova curta, que já era conhecida. Falta medir com perguntas novas.
+- **As duas contas erradas saíram com cara de certas**, porque os dois jeitos concordaram no valor errado. Numa delas, 3 baldes de tinta onde eram precisos 4.
+- **A busca foi fácil:** são dez verbetes curtos. O 12 de 12 mostra que a peça funciona, não que ela acharia tudo numa enciclopédia inteira.
+- **Cada parte foi medida separada.** As contas e a busca foram chamadas direto, sem passar pela escolha do caminho. No uso normal, três dessas perguntas vão para a conversa e saem sem calculadora ou sem fonte, e sem aviso: "O que come o gavião-lanterna?", "Para que servia o motor de Quintela?" e a da geladeira que subiu 5%.
+
+Para medir no seu computador:
+
+```
+python -m unittest                    # 15 testes, sem modelo, em menos de um segundo
+python avaliacao/medir.py ajuste      # prova curta, com o modelo
+python avaliacao/medir.py fechada     # a prova da tabela
+```
+
+As respostas inteiras ficam em `avaliacao/saidas/`. Leia antes de confiar na nota.
+
+## O que há em cada pasta
+
+| Pasta ou arquivo | O que faz |
+|---|---|
+| [talos/caminho.py](talos/caminho.py) | Regras que decidem para onde a pergunta vai |
+| [talos/conta.py](talos/conta.py) | O modelo monta a fórmula, o programa calcula e compara |
+| [talos/busca.py](talos/busca.py) | Procura o verbete antes de o modelo responder |
+| [talos/resposta.py](talos/resposta.py) | Junta as peças e diz de onde veio a resposta |
+| [talos/modelo.py](talos/modelo.py) | O único arquivo que fala com o Ollama |
+| [talos/texto.py](talos/texto.py) | Lê e escreve números do jeito brasileiro |
+| [talos/config.py](talos/config.py) | Endereço, modelo e base, trocáveis por variável de ambiente |
+| [dados/](dados/verbetes.json) | Dez verbetes inventados |
+| [testes/](testes/test_talos.py) | Testes que não usam o modelo |
+| [avaliacao/](avaliacao/medir.py) | As duas provas e o programa que dá a nota |
+| [docs/](docs/01-como-funciona.md) | O diário |
+
+Para usar outro modelo ou outro endereço, mude as variáveis `TALOS_MODELO` e `TALOS_OLLAMA`. Se o endereço for de outra máquina, suas perguntas vão para ela. Para usar seus próprios verbetes, aponte `TALOS_VERBETES` para um arquivo no formato da amostra. O `busca.py` também tem um leitor da Wikipédia em ZIM (`TALOS_ZIM`), **ainda sem teste** nesta versão. Ele precisa do pacote `libzim` e do arquivo da Wikipédia, que você baixa por conta própria.
 
 ## Por que um modelo tão pequeno
 
@@ -15,6 +101,8 @@ Um modelo desse tamanho escreve bem, mas erra contas, inventa datas e esquece o 
 > Deixar com o modelo só o que ele faz bem, que é entender e escrever. O resto fica com programas comuns e com fontes que dá para conferir.
 
 ## O desenho
+
+Este é o serviço completo. A versão reduzida segue o mesmo caminho, sem o estado do notebook e sem as anotações da conversa.
 
 ```mermaid
 flowchart TD
@@ -35,7 +123,7 @@ flowchart TD
 
 O caminho está explicado passo a passo em [Como funciona](docs/01-como-funciona.md).
 
-## O que ele faz bem e o que faz mal
+## O que o serviço completo faz bem e o que faz mal
 
 | Vai bem | Vai mal |
 |---|---|
@@ -47,6 +135,8 @@ O caminho está explicado passo a passo em [Como funciona](docs/01-como-funciona
 
 ## Três números para entender o projeto
 
+Também são do serviço completo, medidos com outras perguntas.
+
 | O que foi medido | Perguntas novas, primeira tentativa | Perguntas já usadas no ajuste |
 |---|---|---|
 | Contas | 15 de 20 | 64 de 64 |
@@ -55,7 +145,7 @@ O caminho está explicado passo a passo em [Como funciona](docs/01-como-funciona
 
 A coluna do meio é a que vale. A da direita mostra como a nota engana quando o teste já foi visto. O motivo está em [Como testamos](docs/03-como-testamos.md).
 
-## Como ler
+## Como ler o diário
 
 1. [Como funciona](docs/01-como-funciona.md): o caminho de uma pergunta, com um exemplo que você pode rodar.
 2. [Experimentos](docs/02-experimentos.md): o que foi testado, inclusive o que falhou.
@@ -65,9 +155,13 @@ A coluna do meio é a que vale. A da direita mostra como a nota engana quando o 
 
 Com pressa, leia o experimento 9, das contas. Ele resume o projeto inteiro.
 
-## Limites deste diário
+## Limites
 
 - As medições são de um notebook só, feitas entre 23 e 25 de dezembro de 2026.
 - As baterias são pequenas, quase todas com menos de 110 perguntas. Servem para achar defeitos, não para comparar o Talos com outros assistentes.
-- As perguntas de teste não estão publicadas. Os exemplos do texto são de conhecimento geral ou foram escritos para esta página.
-- Detalhes de segurança do serviço ficaram de fora de propósito.
+- As baterias do serviço completo não estão publicadas; o diário cita alguns exemplos. As de `avaliacao/` foram inventadas para este repositório, assim como a base. Os exemplos do diário são de conhecimento geral ou foram escritos para ele.
+- A nota da versão reduzida não vale para o serviço completo, nem o contrário.
+- A linha "Fonte" mostra o verbete que o modelo recebeu. O programa não confere se a resposta está mesmo nele.
+- Na versão reduzida, só a busca avisa quando falta fonte. O que as regras mandam para a conversa sai de cabeça e sem aviso, inclusive um fato perguntado com "você", como em "você sabe quem descobriu o Brasil?".
+- Este repositório ainda não tem licença de uso definida.
+- Este repositório não traz o serviço completo nem a configuração dele.

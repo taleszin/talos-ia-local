@@ -59,6 +59,11 @@ Cada passo traz um critério de parada, decidido antes de começar. Sem isso, a 
 
 **Quando parar (proposta).** Se a redução vier só de dizer "não sei" ao que antes ele acertava. Um assistente que nunca responde não erra, mas também não serve.
 
+## Na versão reduzida
+
+- Escrever outra prova fechada e medir o código já consertado.
+- Testar a busca numa cópia da Wikipédia em ZIM.
+
 ## Defeitos conhecidos, sem data
 
 - Explicações sem verbete ainda saem de cabeça.

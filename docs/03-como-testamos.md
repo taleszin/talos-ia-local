@@ -72,6 +72,10 @@ Todo conserto pode quebrar outra coisa. Depois de cada mudança, as baterias ant
 
 Isso mostrou um efeito curioso. A bateria de conversa, que tinha chegado a 73 de 73, deu 70 de 73 no dia seguinte, tanto na versão nova quanto na anterior a ela, com as mesmas três falhas. A última mudança não era a culpada. O mais provável é que alguma alteração entre um dia e outro tenha custado as três respostas, e só a repetição mostrou.
 
+## Repita você mesmo
+
+A versão reduzida traz duas provas inventadas, na pasta [avaliacao](../avaliacao/medir.py). A fechada foi escrita antes de medir e deu, na primeira tentativa, 16 de 20 na escolha do caminho, 12 de 15 nas contas e 12 de 12 na busca. Depois o código foi consertado por causa dela. Pela regra desta página, ela já virou prova de ajuste, e a próxima nota que vale precisa de outra.
+
 ## Regras que ficaram
 
 1. Escreva as perguntas novas antes de medir.

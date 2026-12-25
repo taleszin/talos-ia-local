@@ -1,0 +1,37 @@
+{
+  "aviso": "Perguntas inventadas para esta versão. Prova de ajuste: pode olhar os erros e consertar o código.",
+  "caminho": [
+    ["Que horas são agora?", "relogio"],
+    ["Que dia é hoje?", "relogio"],
+    ["Quanto é 48 + 77?", "conta"],
+    ["Uma caixa tem 24 lápis. Quantos lápis há em 6 caixas?", "conta"],
+    ["Quanto é 12% de 350?", "conta"],
+    ["Quem projetou a Ponte do Arumã?", "busca"],
+    ["O que é o gavião-lanterna?", "busca"],
+    ["Quantos habitantes tem a Ilha de Marupiara?", "busca"],
+    ["Bom dia, tudo bem?", "conversa"],
+    ["Me ajuda a escolher um filme leve para hoje", "conversa"],
+    ["Quando eu devo regar minhas plantas?", "conversa"],
+    ["Me conta uma piada curta", "conversa"]
+  ],
+  "contas": [
+    ["Quanto é 17 x 23?", 391],
+    ["Uma caixa tem 24 lápis. Quantos lápis há em 6 caixas?", 144],
+    ["Um casaco de 240 reais está com 15% de desconto. Quanto ele custa agora?", 204],
+    ["Um ônibus leva 44 pessoas. Quantos ônibus são precisos para levar 150 pessoas?", 4],
+    ["Um carro andou 270 quilômetros em 3 horas. Qual a velocidade média?", 90],
+    ["Cinco pessoas pintam uma casa em 6 dias. Quantos dias levam 3 pessoas?", 10],
+    ["Um terreno tem 12 metros por 30 metros. Qual o perímetro?", 84],
+    ["Comprei 3 cadernos de 14 reais e paguei com uma nota de 50. Quanto recebi de troco?", 8]
+  ],
+  "busca": [
+    ["Quem projetou a Ponte do Arumã?", "Odila Venturim"],
+    ["Qual é a capital da República de Talmira?", "Nova Alvorinha"],
+    ["Em que ano foi publicado O Relojoeiro de Itaquém?", "1947"],
+    ["Qual a altitude do Pico do Urutau?", "1.904"],
+    ["Quando acontece a Festa das Lanternas?", "agosto"],
+    ["Onde nasceu Odila Venturim?", "Serra Mansa"],
+    ["Quem foi Bertoldo Vasquim Teranol?", null],
+    ["Qual a altura da Torre de Quelfimar?", null]
+  ]
+}
