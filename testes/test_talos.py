@@ -29,7 +29,7 @@ class Caminho(unittest.TestCase):
             self.assertEqual(caminho.escolher(pergunta), esperado, pergunta)
 
     def test_data_periodo_e_telefone_nao_sao_conta(self):
-        for pergunta in ("Quem venceu a guerra de 1914-1918?", "O que aconteceu em 25/12/1990?", "Meu telefone é 99999-1234"):
+        for pergunta in ("Quem venceu a guerra de 1914-1918?", "O que aconteceu em 25/12/1990?", "Meu telefone é 00000-0000"):
             self.assertNotEqual(caminho.escolher(pergunta), "conta", pergunta)
         for pergunta in ("12 x 7", "Qual é 12 x 7?", "Quanto é 25/5?", "Calcule 9 - 4"):
             self.assertEqual(caminho.escolher(pergunta), "conta", pergunta)

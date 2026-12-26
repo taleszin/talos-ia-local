@@ -1,5 +1,5 @@
 {
-  "aviso": "Perguntas inventadas para esta versão. Prova de ajuste: pode olhar os erros e consertar o código.",
+  "aviso": "Perguntas inventadas para esta versão. Prova de ajuste: pode olhar os erros e consertar o código. Inclui a primeira prova fechada, aposentada depois do conserto.",
   "caminho": [
     ["Que horas são agora?", "relogio"],
     ["Que dia é hoje?", "relogio"],
@@ -12,7 +12,27 @@
     ["Bom dia, tudo bem?", "conversa"],
     ["Me ajuda a escolher um filme leve para hoje", "conversa"],
     ["Quando eu devo regar minhas plantas?", "conversa"],
-    ["Me conta uma piada curta", "conversa"]
+    ["Me conta uma piada curta", "conversa"],
+    ["Pode me dizer a hora certa?", "relogio"],
+    ["Hoje é que dia da semana?", "relogio"],
+    ["Qual a data de amanhã?", "relogio"],
+    ["Calcule 936 dividido por 12", "conta"],
+    ["Se eu guardar 75 reais por mês, quanto terei em 8 meses?", "conta"],
+    ["Qual é o dobro de 137?", "conta"],
+    ["Preciso repartir 96 figurinhas entre 8 crianças. Quantas ficam para cada uma?", "conta"],
+    ["Um trem saiu às 9 horas e chegou às 14 horas. Quanto tempo durou a viagem?", "conta"],
+    ["Quanto pago por 2,5 quilos de tomate a 8 reais o quilo?", "conta"],
+    ["Quem escreveu O Relojoeiro de Itaquém?", "busca"],
+    ["Em que ano terminou a obra da Ponte do Arumã?", "busca"],
+    ["A Batalha de Pedra Rasa aconteceu quando?", "busca"],
+    ["Qual a moeda da República de Talmira?", "busca"],
+    ["Me explica o que é o motor de Quintela", "busca"],
+    ["Pico do Urutau fica onde?", "busca"],
+    ["Estou com preguiça de estudar hoje", "conversa"],
+    ["Qual nome você daria para um gato preto?", "conversa"],
+    ["O que eu faço para dormir melhor?", "conversa"],
+    ["Escreva um bilhete agradecendo a uma vizinha", "conversa"],
+    ["Obrigado, ajudou bastante", "conversa"]
   ],
   "contas": [
     ["Quanto é 17 x 23?", 391],
@@ -22,7 +42,22 @@
     ["Um carro andou 270 quilômetros em 3 horas. Qual a velocidade média?", 90],
     ["Cinco pessoas pintam uma casa em 6 dias. Quantos dias levam 3 pessoas?", 10],
     ["Um terreno tem 12 metros por 30 metros. Qual o perímetro?", 84],
-    ["Comprei 3 cadernos de 14 reais e paguei com uma nota de 50. Quanto recebi de troco?", 8]
+    ["Comprei 3 cadernos de 14 reais e paguei com uma nota de 50. Quanto recebi de troco?", 8],
+    ["Quanto é 1.250 - 386?", 864],
+    ["Uma padaria assa 45 pães por fornada e faz 7 fornadas. Quantos pães são?", 315],
+    ["Uma geladeira de 2.400 reais subiu 5%. Qual o novo preço?", 2520],
+    ["Cada balde de tinta cobre 35 metros quadrados. Quantos baldes compro para pintar 120 metros quadrados?", 4],
+    ["Com 100 reais, quantos ingressos inteiros de 18 reais consigo comprar?", 5],
+    ["Uma torneira enche 15 litros por minuto. Quantos minutos leva para encher 480 litros?", 32],
+    ["Oito máquinas fazem um pedido em 15 horas. Quantas horas levam 10 máquinas?", 12],
+    ["As notas de um aluno foram 6, 7 e 9,5. Qual a média?", 7.5],
+    ["Um ciclista anda a 18 quilômetros por hora. Quantos quilômetros percorre em 40 minutos?", 12],
+    ["Um livro tem 320 páginas e já li 35% dele. Quantas páginas faltam?", 208],
+    ["Um jardim retangular tem 9 metros por 6,5 metros. Qual a área?", 58.5],
+    ["Dividi uma conta de 186 reais entre 4 amigos e ainda paguei 12 reais de estacionamento. Quanto gastei no total?", 58.5],
+    ["Uma camisa de 80 reais teve 10% de desconto e depois mais 10% sobre o novo preço. Quanto ficou?", 64.8],
+    ["Tenho 5 dúzias de ovos e quebrei 7 ovos. Quantos ovos inteiros sobraram?", 53],
+    ["Uma receita para 4 pessoas usa 300 gramas de arroz. Quantos gramas uso para 10 pessoas?", 750]
   ],
   "busca": [
     ["Quem projetou a Ponte do Arumã?", "Odila Venturim"],
@@ -32,6 +67,18 @@
     ["Quando acontece a Festa das Lanternas?", "agosto"],
     ["Onde nasceu Odila Venturim?", "Serra Mansa"],
     ["Quem foi Bertoldo Vasquim Teranol?", null],
-    ["Qual a altura da Torre de Quelfimar?", null]
+    ["Qual a altura da Torre de Quelfimar?", null],
+    ["Quem escreveu O Relojoeiro de Itaquém?", "Januário Belfonte"],
+    ["Qual a moeda da República de Talmira?", "talmiro"],
+    ["Quem liderou os tropeiros na Batalha de Pedra Rasa?", "Firmina Sacramento"],
+    ["O que come o gavião-lanterna?", "caranguejo"],
+    ["Em que ano começou a Festa das Lanternas de Vila Candeal?", "1921"],
+    ["Quem foi a primeira pessoa a subir o Pico do Urutau?", "Celina Darquê"],
+    ["Para que servia o motor de Quintela?", "água"],
+    ["Qual o comprimento da Ponte do Arumã?", "218"],
+    ["Onde morreu Odila Venturim?", "Porto Cedrinho"],
+    ["Quem foi Leocádia Brumentel Assunfra?", null],
+    ["Qual é a capital da República de Osterlânia do Norte?", null],
+    ["Quem compôs a ópera O Moinho de Trevazul?", null]
   ]
 }

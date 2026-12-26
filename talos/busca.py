@@ -47,10 +47,15 @@ def limpar(pagina):
 
 def no_zim(pergunta, arquivo):
     """Primeiro o maior pedaço da pergunta que seja título de verbete; depois, a busca do próprio arquivo."""
-    from libzim.reader import Archive  # só quem usa a Wikipédia precisa instalar
-    from libzim.search import Query, Searcher
-
-    acervo = Archive(arquivo)
+    try:
+        from libzim.reader import Archive  # só quem usa a Wikipédia precisa instalar
+        from libzim.search import Query, Searcher
+    except ImportError as erro:
+        raise RuntimeError("Para ler um arquivo ZIM, rode antes: pip install libzim") from erro
+    try:
+        acervo = Archive(arquivo)
+    except RuntimeError as erro:
+        raise RuntimeError(f"Não consegui abrir o arquivo ZIM: {arquivo}") from erro
     palavras = re.findall(r"[\w-]+", pergunta)
     caminhos = []
     for tamanho in range(min(6, len(palavras)), 0, -1):
@@ -63,8 +68,9 @@ def no_zim(pergunta, arquivo):
     achado = next((c for c in caminhos if acervo.has_entry_by_path(c)), None)
     if not achado:
         termos = " ".join(p for p in palavras if sem_acento(p) not in VAZIAS)
-        resultados = Searcher(acervo).search(Query().set_query(termos)).getResults(0, 1)
+        resultados = Searcher(acervo).search(Query().set_query(termos)).get_results(0, 1)
         achado = next(iter(resultados), None)
+        achado = getattr(achado, "path", achado)  # a libzim nova devolve um objeto; a antiga, o caminho
     if not achado:
         return None
     item = acervo.get_entry_by_path(achado).get_item()

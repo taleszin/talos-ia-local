@@ -11,7 +11,7 @@ A versão reduzida foi escrita para este repositório. O serviço completo não 
 
 Você precisa do Python 3.9 ou mais novo e do [Ollama](https://ollama.com), que roda o modelo no seu computador. Para o começo rápido não há mais nada para instalar.
 
-**O que vem de fora:** o Ollama é um programa de terceiros, e o comando `ollama pull` baixa da internet o modelo, também de terceiros, com cerca de 2 GB. O modelo tem licença própria: leia antes de usar em algo comercial. O código deste repositório não baixa nada. Ele só conversa com o Ollama, no endereço do próprio computador.
+**O que vem de fora:** o Ollama é um programa de terceiros, e o comando `ollama pull` baixa da internet o modelo, também de terceiros, com cerca de 2 GB. O modelo tem licença própria: leia antes de usar em algo comercial. O código deste repositório não baixa nada. Ele só conversa com o Ollama, no endereço do próprio computador. Quem quiser usar a Wikipédia de verdade também traz de fora o pacote `libzim` e o arquivo dela, com cerca de 7 GB. Os dois são opcionais.
 
 ```
 ollama pull qwen2.5:3b
@@ -49,25 +49,26 @@ Sem pergunta, `python -m talos` abre uma tela para perguntar várias. Cada pergu
 
 ## Resultado da versão reduzida
 
-Prova de 25/12/2026, com o qwen2.5 de 3 bilhões, em perguntas inventadas e escritas antes de medir. É a primeira tentativa:
+Provas de 25/12/2026, com o qwen2.5 de 3 bilhões, em perguntas inventadas e escritas antes de medir. As duas colunas são de primeira tentativa:
 
-| Parte | Certas | Não respondeu | Erradas |
-|---|---|---|---|
-| Escolha do caminho | 16 de 20 | 0 | 4 |
-| Contas | 12 de 15 | 1 | 2 |
-| Busca na base inventada | 12 de 12 | 0 | 0 |
+| Parte | Primeira prova | Segunda prova, com perguntas novas, depois dos consertos |
+|---|---|---|
+| Escolha do caminho | 16 de 20 | 15 de 20 |
+| Contas | 12 de 15 | 15 de 15 |
+| Busca na base inventada | 12 de 12 | 12 de 12 |
 
-- **Depois da prova, o código foi consertado** olhando esses erros. Se você repetir a prova, a nota pode sair maior, mas já é nota de prova vista. Com o modelo, o código consertado só rodou na prova curta, que já era conhecida. Falta medir com perguntas novas.
-- **As duas contas erradas saíram com cara de certas**, porque os dois jeitos concordaram no valor errado. Numa delas, 3 baldes de tinta onde eram precisos 4.
+- **A escolha do caminho não melhorou.** As quatro frases erradas foram consertadas, e outras cinco, escritas de outro jeito, erraram. Regra escrita à mão acerta a frase que alguém previu. As cinco continuam sem conserto; entre elas, "Já são que horas?" e "Quantos minutos há em 3 horas e meia?".
+- **15 de 15 em contas não quer dizer que ela não erra.** Na prova de ajuste, duas de 23 continuam erradas. Numa delas, dividir 186 reais entre 4 amigos e somar 12 de estacionamento virou `(186 + 12) / 4` nas duas montagens. Os valores bateram, e a resposta saiu errada com cara de certa.
 - **A busca foi fácil:** são dez verbetes curtos. O 12 de 12 mostra que a peça funciona, não que ela acharia tudo numa enciclopédia inteira.
-- **Cada parte foi medida separada.** As contas e a busca foram chamadas direto, sem passar pela escolha do caminho. No uso normal, três dessas perguntas vão para a conversa e saem sem calculadora ou sem fonte, e sem aviso: "O que come o gavião-lanterna?", "Para que servia o motor de Quintela?" e a da geladeira que subiu 5%.
+- **Cada parte foi medida separada.** As contas e a busca foram chamadas direto, sem passar pela escolha do caminho. No uso normal, uma pergunta da segunda prova vai para a conversa e sai sem calculadora e sem aviso: "Em uma sala com 40 alunos, 26 são meninas. Qual a porcentagem de meninas?". Na primeira prova eram três, e elas continuam assim: "O que come o gavião-lanterna?", "Para que servia o motor de Quintela?" e a da geladeira que subiu 5%.
+- **A segunda prova também já foi vista.** Quem mudar o código olhando os erros dela precisa escrever outra. As perguntas da primeira estão agora na prova de ajuste.
 
 Para medir no seu computador:
 
 ```
 python -m unittest                    # 15 testes, sem modelo, em menos de um segundo
-python avaliacao/medir.py ajuste      # prova curta, com o modelo
-python avaliacao/medir.py fechada     # a prova da tabela
+python avaliacao/medir.py ajuste      # perguntas usadas nos consertos, com o modelo
+python avaliacao/medir.py fechada     # a segunda prova da tabela
 ```
 
 As respostas inteiras ficam em `avaliacao/saidas/`. Leia antes de confiar na nota.
@@ -88,7 +89,17 @@ As respostas inteiras ficam em `avaliacao/saidas/`. Leia antes de confiar na not
 | [avaliacao/](avaliacao/medir.py) | As duas provas e o programa que dá a nota |
 | [docs/](docs/01-como-funciona.md) | O diário |
 
-Para usar outro modelo ou outro endereço, mude as variáveis `TALOS_MODELO` e `TALOS_OLLAMA`. Se o endereço for de outra máquina, suas perguntas vão para ela. Para usar seus próprios verbetes, aponte `TALOS_VERBETES` para um arquivo no formato da amostra. O `busca.py` também tem um leitor da Wikipédia em ZIM (`TALOS_ZIM`), **ainda sem teste** nesta versão. Ele precisa do pacote `libzim` e do arquivo da Wikipédia, que você baixa por conta própria.
+Para usar outro modelo ou outro endereço, mude as variáveis `TALOS_MODELO` e `TALOS_OLLAMA`. Se o endereço for de outra máquina, suas perguntas vão para ela. Para usar seus próprios verbetes, aponte `TALOS_VERBETES` para um arquivo no formato da amostra.
+
+### Usar a Wikipédia de verdade
+
+1. Baixe um arquivo `wikipedia_pt_all_nopic` em [download.kiwix.org](https://download.kiwix.org/zim/wikipedia/). É a Wikipédia em português sem imagens; a cópia usada no teste tem 7 GB.
+2. Instale o leitor desse formato: `pip install libzim`.
+3. Aponte a variável `TALOS_ZIM` para o arquivo. No PowerShell: `$env:TALOS_ZIM = "wikipedia.zim"`. No Linux ou no Mac: `export TALOS_ZIM=wikipedia.zim`.
+
+O leitor é simples: usa só os primeiros parágrafos do verbete, sem a ficha lateral. Foi experimentado com oito perguntas, o que não chega a ser uma prova. Achou o autor de Dom Casmurro e citou o verbete. Já a capital da Austrália ele respondeu de cabeça, com aviso.
+
+O texto da Wikipédia é dos seus autores, sob a licença [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br). Nenhum trecho dela está neste repositório.
 
 ## Por que um modelo tão pequeno
 

@@ -74,7 +74,7 @@ Isso mostrou um efeito curioso. A bateria de conversa, que tinha chegado a 73 de
 
 ## Repita você mesmo
 
-A versão reduzida traz duas provas inventadas, na pasta [avaliacao](../avaliacao/medir.py). A fechada foi escrita antes de medir e deu, na primeira tentativa, 16 de 20 na escolha do caminho, 12 de 15 nas contas e 12 de 12 na busca. Depois o código foi consertado por causa dela. Pela regra desta página, ela já virou prova de ajuste, e a próxima nota que vale precisa de outra.
+A versão reduzida traz duas provas inventadas, na pasta [avaliacao](../avaliacao/medir.py). A fechada foi escrita antes de medir e deu, na primeira tentativa, 16 de 20 na escolha do caminho, 12 de 15 nas contas e 12 de 12 na busca. Depois o código foi consertado por causa dela. Pela regra desta página, ela virou prova de ajuste, e escrevemos outra. A segunda deu 15 de 20, 15 de 15 e 12 de 12: as contas subiram, e a escolha do caminho ficou onde estava.
 
 ## Regras que ficaram
 

@@ -1,7 +1,6 @@
 """python -m talos "sua pergunta", ou só python -m talos para perguntar várias."""
 import sys
 
-from .modelo import SemModelo
 from .resposta import responder
 
 
@@ -20,7 +19,7 @@ def principal():
         print("Escreva a pergunta e tecle Enter. Linha vazia encerra. Cada pergunta é independente.")
         while pergunta := input("> ").strip():
             mostrar(pergunta)
-    except SemModelo as erro:
+    except RuntimeError as erro:
         print(erro, file=sys.stderr)
         return 1
     except (EOFError, KeyboardInterrupt):

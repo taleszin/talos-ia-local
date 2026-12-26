@@ -61,8 +61,8 @@ Cada passo traz um critério de parada, decidido antes de começar. Sem isso, a 
 
 ## Na versão reduzida
 
-- Escrever outra prova fechada e medir o código já consertado.
-- Testar a busca numa cópia da Wikipédia em ZIM.
+- Melhorar a escolha do caminho sem depender de prever cada frase, e medir com uma terceira prova.
+- Medir a busca na Wikipédia em ZIM com perguntas anotadas; até aqui foram só oito, sem prova.
 
 ## Defeitos conhecidos, sem data
 
